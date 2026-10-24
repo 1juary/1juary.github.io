@@ -1,0 +1,77 @@
+/* Keep the language switch outside the collapsible navigation. */
+.masthead__inner-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.masthead__menu {
+  flex: 1;
+  min-width: 0;
+}
+
+.greedy-nav {
+  min-width: 0;
+}
+
+.language-switch {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.15em;
+  padding: 0.2em;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  font-size: 0.85em;
+
+  &__link {
+    padding: 0.35em 0.55em;
+    border-radius: 2px;
+    white-space: nowrap;
+    color: $text-color;
+
+    &[aria-current="page"] {
+      background: $info-color;
+      color: #fff;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $info-color;
+      outline-offset: 2px;
+    }
+  }
+}
+
+html[lang="zh-Hans"] {
+  body,
+  .magazine-intro,
+  .masthead__inner-wrap {
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  }
+
+  .page__content {
+    line-height: 1.85;
+  }
+
+  .magazine-intro__lead::first-letter {
+    float: none;
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: inherit;
+    padding: 0;
+    color: inherit;
+    font-family: inherit;
+  }
+
+  .magazine-intro__body {
+    columns: 1;
+  }
+
+  .exp-magazine__content {
+    grid-template-columns: 1fr;
+  }
+
+  .exp-magazine__role {
+    font-size: 1.4em;
+    line-height: 1.4;
+  }
+}

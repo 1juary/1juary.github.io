@@ -1,0 +1,50 @@
+# Chinese translation of the website data. Keep dates and results aligned with
+# the English files; the downloadable resume is maintained separately.
+experience:
+  - company: Framely Technology
+    role: 项目经理
+    period: 2026年5月 — 至今
+    pull_quote: 主导端到端项目管理，确保多个并行项目按时完成，并控制在预算范围内。
+    highlights:
+      - "统筹<strong>多个并行项目</strong>，严格管理范围、资源和进度，实现 <strong>100%</strong> 项目完成率，做到<strong>零延期、零超支</strong>。建立里程碑看板、风险清单和阶段评审机制，形成<strong>全过程可视化管理体系</strong>，让相关方实时掌握项目进展、阻碍及关键决策。"
+      - "打通工程、设计与业务团队之间的协作壁垒，通过定期同步和障碍清除，确保各项工作始终围绕<strong>战略重点</strong>推进。将复盘与根因分析融入工作流程，缩短反馈周期，推动团队执行效率逐季度实现可量化提升。"
+  - company: 舜宇光学科技
+    role: 工程项目经理（EPM）
+    period: 2023年6月 — 2026年5月
+    pull_quote: 通过降本举措累计节约超过 $2X,XXX，同时提升客户满意度。
+    highlights:
+      - "面向<strong>北美客户</strong>，负责手机摄像头模组从<strong>研发到量产</strong>的全流程管理，以<strong>按时交付和质量保障</strong>为核心推进项目。减少 <strong>500+ 小时</strong>低效会议，落地 <strong>10+ 份高质量 SOP</strong>，从流程层面持续提升团队效率。"
+      - "统筹跨部门降本举措，在提升客户满意度的同时改善项目盈利能力，累计节约成本<strong>超过 $2X,XXX</strong>。"
+education:
+  - school: 杭州电子科技大学
+    degree: 网络空间安全 · 本科
+    period: 2019年9月 — 2023年6月
+    notes:
+      - 英语能力：通过大学英语六级（CET-6），可在全英文环境中顺畅开展技术交流。
+projects:
+  - name: 手机摄像头新产品导入（NPI）管理
+    client: 北美客户
+    summary: 主导两代超广角后置及前置摄像头的新产品导入阶段，综合良率超过 99%，实现量产阶段 100% 按时交付。同时统筹新型紧凑式红外摄像技术研发。
+    highlights:
+      - 综合良率超过 99%，量产交付达成率 100%
+      - 统筹新型紧凑式红外摄像技术研发，良率超过 99%
+      - 优化失效分析流程，将分析耗时缩短 48 小时
+      - 单项目管理 50+ 项工程变更，协调 10+ 名内部相关方及 10+ 名客户代表
+      - 累计 100+ 批次交付，交付达成率 100%，毛利率超过 10%
+    image: images/project-module-illustration.png
+    tags: [新产品导入, 摄像头模组, 良率优化, 风险管理]
+  - name: 核心供应商管理
+    client: 多家供应商
+    summary: 主导 5+ 款芯片的技术评估与集成，覆盖一英寸传感器、超广角、主摄及无人机等多种摄像头模组应用。
+    highlights:
+      - 研发项目降本超过 50%
+      - 日程达成率、客户满意度和问题解决率均保持 100%
+    image: images/project-core-supplier-management.png
+    tags: [供应商管理, 芯片评估, 成本优化]
+skills:
+  - category: 项目管理
+    items: [甘特图, 新产品导入（NPI）, 精益制造, 风险管理（5M1E）, 工程变更（ECO）, 跨部门协作]
+  - category: 技术能力
+    items: [Python, 数据分析, Excel, 流程自动化, AI 工具]
+  - category: 语言能力
+    items: [中文（母语）, 英语（专业工作能力，CET-6）]

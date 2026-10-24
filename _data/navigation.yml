@@ -1,10 +1,13 @@
 # main links
 main:
   - title: "About Me"
+    key: about
     url: "/#about-me"
 
   - title: "Contact"
+    key: contact
     url: "/#contact"
 
   - title: "Downloads"
+    key: downloads
     url: "/#downloads"

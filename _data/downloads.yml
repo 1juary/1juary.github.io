@@ -2,13 +2,17 @@
 # Add files to the "download/" directory, then list them here.
 # Use a site-root path beginning with /download/.
 
-- name: "PMP Certificate (PDF)"
-  description: "Project Management Professional certification issued by PMI. PDF, 870 KB."
-  file: "/download/王佳磊PMP证书.pdf"
+- name: "Resume (PDF, Chinese)"
+  name_zh: "个人简历（中文 PDF）"
+  description: "Download my resume in Chinese. PDF, 471 KB."
+  description_zh: "下载我的中文简历。PDF，471 KB。"
+  file: "/download/王佳磊的简历.pdf"
 
-# - name: "Resume (PDF)"
-#   description: "My latest resume in PDF format."
-#   file: "/download/resume.pdf"
+- name: "PMP Certificate (PDF)"
+  name_zh: "PMP 证书（PDF）"
+  description: "Project Management Professional certification issued by PMI. PDF, 870 KB."
+  description_zh: "由 PMI 颁发的项目管理专业人士认证证书。PDF，870 KB。"
+  file: "/download/王佳磊PMP证书.pdf"
 
 # - name: "Certificate Example"
 #   description: "Professional certification."

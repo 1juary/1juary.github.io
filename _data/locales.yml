@@ -1,0 +1,62 @@
+en:
+  html_lang: en
+  og_locale: en_US
+  home_path: /
+  homepage: Homepage
+  language_label: Language
+  menu: Menu
+  about: About Me
+  experience: Work Experience
+  education: Education
+  certifications: Certifications
+  projects: Project Experience
+  skills: Skills
+  contact: Contact
+  downloads: Downloads
+  location: Location
+  email: Email
+  wechat: WeChat
+  website: Website
+  contact_intro: "Feel free to reach out — I'm always open to discussing new opportunities, collaborations, or questions."
+  contact_note: "I typically respond within 24 hours on business days."
+  download: Download
+  no_files: No files available yet. Check back soon!
+  issued: Issued
+  expires: Expires
+  date_format: "%d %b %Y"
+  view_certificate: View Certificate
+  intro_lead: "I am an <strong>Engineering Project Manager (EPM)</strong>, specializing in the full lifecycle management (NPI to Mass Production) of mobile camera modules for North American clients."
+  intro_body: "My expertise lies in technical project management, cross-functional collaboration, and lean manufacturing. I am proficient in <strong>Python and Data Analysis</strong>, leveraging these skills to automate workflows and drive efficiency in complex manufacturing environments."
+zh:
+  html_lang: zh-Hans
+  og_locale: zh_CN
+  home_path: /zh/
+  homepage: 个人主页
+  language_label: 语言
+  menu: 菜单
+  about: 关于我
+  experience: 工作经历
+  education: 教育背景
+  certifications: 专业认证
+  projects: 项目经历
+  skills: 个人技能
+  contact: 联系方式
+  downloads: 资料下载
+  location: 所在地
+  email: 邮箱
+  wechat: 微信
+  website: 个人网站
+  author_name: 王佳磊
+  author_bio: 工程项目管理 | 数据分析 | 解决问题
+  author_location: 中国 · 浙江
+  description: 工程项目经理（EPM），专注于新产品导入、精益管理及手机摄像头模组项目。
+  contact_intro: 欢迎联系我，交流新的职业机会、合作意向或其他问题。
+  contact_note: 通常会在工作日的 24 小时内回复。
+  download: 下载
+  no_files: 暂无可下载的文件，欢迎之后再来查看。
+  issued: 授证日期
+  expires: 有效期至
+  date_format: "%Y年%m月%d日"
+  view_certificate: 查看证书
+  intro_lead: "我是一名<strong>工程项目经理（EPM）</strong>，专注于面向北美客户的手机摄像头模组全生命周期管理，覆盖新产品导入（NPI）至量产阶段。"
+  intro_body: "我的专长包括技术项目管理、跨部门协作和精益制造。熟练运用 <strong>Python 与数据分析</strong>实现工作流程自动化，提升复杂制造环境中的运营效率。"

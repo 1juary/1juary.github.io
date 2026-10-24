@@ -8,11 +8,12 @@
 {% case include.type %}
   {% when "experience" %}
     {% assign entries = site.data.experience %}
-    {% assign section_title = "💼 Work Experience" %}
+    {% assign section_title = t.experience | prepend: "💼 " %}
   {% when "education" %}
     {% assign entries = site.data.education %}
-    {% assign section_title = "📖 Education" %}
+    {% assign section_title = t.education | prepend: "📖 " %}
 {% endcase %}
+{% if language == "zh" %}{% assign entries = site.data.zh[include.type] %}{% endif %}
 
 {% if entries %}
 

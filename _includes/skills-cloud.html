@@ -4,9 +4,10 @@
 {% endcomment %}
 
 {% assign skills = site.data.skills %}
+{% if language == "zh" %}{% assign skills = site.data.zh.skills %}{% endif %}
 
 {% if skills %}
-<h1>🛠️ Skills</h1>
+<h1>🛠️ {{ t.skills }}</h1>
 
 <div class="skills-cloud">
   {% for group in skills %}

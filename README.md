@@ -91,9 +91,16 @@ Then open [http://127.0.0.1:4000](http://127.0.0.1:4000) 🌐
 
 ## 📝 Customization
 
-1. ✏️ Edit [`_pages/home.md`](_pages/home.md) to update your bio and experience
+1. ✏️ Edit `_data/experience.yml`, `_data/education.yml`, `_data/projects.yml`, and `_data/skills.yml` to update the English resume
 2. 🖼️ Replace `images/personal_profile.png` with your photo
 3. ⚙️ Update [`_config.yml`](_config.yml) with your info
+4. 🌐 The English page is `/`; the Chinese page is `/zh/`. Edit `_data/zh.yml` for Chinese resume content and `_data/locales.yml` for both languages' introductions and interface labels. Keep dates and achievements aligned between languages.
+5. 📥 Put PDFs in `download/` and list them in `_data/downloads.yml`, using `name` / `description` for English and `name_zh` / `description_zh` for Chinese. The downloadable resume is maintained separately from the website content.
+6. 🏅 Edit `_data/certifications.yml` for certifications. Both languages use the same PDF and certification dates.
+
+Both pages share `_includes/resume.html` and the same components. The language switch works without JavaScript and stays outside the collapsible menu.
+
+After building, run `python docs/check_bilingual.py` to check both pages, language links, assets, and PDF downloads. For a build under a subpath, pass its output directory and base URL: `python docs/check_bilingual.py PATH_TO_OUTPUT /preview`.
 
 ---
 

@@ -1,19 +1,25 @@
 <span class="anchor" id="downloads"></span>
 
-<h1>📥 Downloads</h1>
+<h1>📥 {{ t.downloads }}</h1>
 
 {% assign files = site.data.downloads %}
 
 {% if files and files.size > 0 %}
   <div class="downloads-list">
   {% for item in files %}
+    {% assign download_name = item.name %}
+    {% assign download_description = item.description %}
+    {% if language == "zh" %}
+      {% assign download_name = item.name_zh | default: item.name %}
+      {% assign download_description = item.description_zh | default: item.description %}
+    {% endif %}
     <div class="downloads-list__item">
       <div class="downloads-list__info">
-        <h3>{{ item.name }}</h3>
-        <p>{{ item.description }}</p>
+        <h3>{{ download_name | escape }}</h3>
+        <p>{{ download_description | escape }}</p>
       </div>
-      <a href="{{ item.file | relative_url | uri_escape }}" class="downloads-list__link" download target="_self" aria-label="Download {{ item.name | escape }}">
-        <span class="downloads-list__icon">⬇️</span> Download
+      <a href="{{ item.file | relative_url | uri_escape }}" class="downloads-list__link" download target="_self" aria-label="{{ t.download }} {{ download_name | escape }}">
+        <span class="downloads-list__icon">⬇️</span> {{ t.download }}
       </a>
     </div>
   {% endfor %}
@@ -21,6 +27,6 @@
 {% else %}
   <div class="downloads-empty">
     <p>📂</p>
-    <p>No files available yet. Check back soon!</p>
+    <p>{{ t.no_files }}</p>
   </div>
 {% endif %}

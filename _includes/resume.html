@@ -1,0 +1,16 @@
+{% include locale.html %}
+<span class="anchor" id="about-me"></span>
+
+<div class="magazine-intro">
+  <p class="magazine-intro__lead">{{ t.intro_lead }}</p>
+  <hr class="magazine-intro__rule">
+  <div class="magazine-intro__body">{{ t.intro_body }}</div>
+</div>
+
+{% include timeline.html type="experience" %}
+{% include timeline.html type="education" %}
+{% include certifications.html %}
+{% include project-cards.html %}
+{% include skills-cloud.html %}
+{% include contact.html %}
+{% include downloads.html %}

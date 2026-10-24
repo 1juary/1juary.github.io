@@ -1,6 +1,8 @@
 # Professional certifications. Dates and issuer are transcribed from the certificate.
 - name: "Project Management Professional (PMP)"
+  name_zh: "项目管理专业人士（PMP）"
   issuer: "Project Management Institute (PMI)"
+  issuer_zh: "美国项目管理协会（PMI）"
   issued: "2026-09-12"
   expires: "2029-09-12"
   file: "/download/王佳磊PMP证书.pdf"

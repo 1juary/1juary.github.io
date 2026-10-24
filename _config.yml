@@ -2,6 +2,8 @@
 title                    : "Juary Wang"
 description              : "Engineering Project Manager (EPM). Specializing in NPI, lean management, and mobile camera module projects."
 repository               : "1juary/1juary.github.io"
+url                      : "https://1juary.github.io"
+baseurl                  : ""
 
 # google analytics (optional — uncomment and add ID to enable)
 google_analytics_id      :  # get google_analytics_id from https://analytics.google.com/analytics/

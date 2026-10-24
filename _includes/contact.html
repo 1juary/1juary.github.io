@@ -1,19 +1,19 @@
 <span class="anchor" id="contact"></span>
 
-<h1>📧 Contact</h1>
+<h1>📧 {{ t.contact }}</h1>
 
-<p class="contact__intro">Feel free to reach out — I'm always open to discussing new opportunities, collaborations, or questions.</p>
+<p class="contact__intro">{{ t.contact_intro }}</p>
 
 <div class="contact__grid">
   <div class="contact__card">
     <div class="contact__card-icon">📍</div>
-    <h3 class="contact__card-title">Location</h3>
-    <p class="contact__card-text">{{ site.author.location }}</p>
+    <h3 class="contact__card-title">{{ t.location }}</h3>
+    <p class="contact__card-text">{{ t.author_location | default: site.author.location }}</p>
   </div>
 
   <div class="contact__card">
     <div class="contact__card-icon">✉️</div>
-    <h3 class="contact__card-title">Email</h3>
+    <h3 class="contact__card-title">{{ t.email }}</h3>
     <a href="mailto:{{ site.author.email }}" class="contact__card-link">{{ site.author.email }}</a>
   </div>
 
@@ -36,10 +36,10 @@
   {% if site.author.wechat %}
   <div class="contact__card">
     <div class="contact__card-icon">💬</div>
-    <h3 class="contact__card-title">WeChat</h3>
+    <h3 class="contact__card-title">{{ t.wechat }}</h3>
     <p class="contact__card-text">{{ site.author.wechat }}</p>
   </div>
   {% endif %}
 </div>
 
-<p class="contact__note"><em>I typically respond within 24 hours on business days.</em></p>
+<p class="contact__note"><em>{{ t.contact_note }}</em></p>
