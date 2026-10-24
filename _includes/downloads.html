@@ -12,7 +12,7 @@
         <h3>{{ item.name }}</h3>
         <p>{{ item.description }}</p>
       </div>
-      <a href="{{ item.file }}" class="downloads-list__link">
+      <a href="{{ item.file | relative_url | uri_escape }}" class="downloads-list__link" download target="_self" aria-label="Download {{ item.name | escape }}">
         <span class="downloads-list__icon">⬇️</span> Download
       </a>
     </div>

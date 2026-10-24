@@ -1,0 +1,23 @@
+{% assign certifications = site.data.certifications %}
+{% if certifications and certifications.size > 0 %}
+<span class="anchor" id="certifications"></span>
+<h1>🏅 Certifications</h1>
+
+<div class="certifications">
+  {% for certificate in certifications %}
+  <div class="certifications__item">
+    <div class="certifications__info">
+      <h3>{{ certificate.name | escape }}</h3>
+      <p class="certifications__issuer">{{ certificate.issuer | escape }}</p>
+      <p class="certifications__dates">
+        Issued <time datetime="{{ certificate.issued }}">{{ certificate.issued | date: "%d %b %Y" }}</time>
+        {% if certificate.expires %}
+        <span aria-hidden="true"> · </span> Expires <time datetime="{{ certificate.expires }}">{{ certificate.expires | date: "%d %b %Y" }}</time>
+        {% endif %}
+      </p>
+    </div>
+    <a class="certifications__link" href="{{ certificate.file | relative_url | uri_escape }}" target="_blank" rel="noopener noreferrer">View Certificate <span class="certifications__format">(PDF)</span></a>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

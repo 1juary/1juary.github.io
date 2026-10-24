@@ -1,11 +1,15 @@
 # Downloadable Files
-# Add files to the "files/" directory, then list them here.
-# Example: put "resume.pdf" in files/, then add an entry below.
+# Add files to the "download/" directory, then list them here.
+# Use a site-root path beginning with /download/.
+
+- name: "PMP Certificate (PDF)"
+  description: "Project Management Professional certification issued by PMI. PDF, 870 KB."
+  file: "/download/王佳磊PMP证书.pdf"
 
 # - name: "Resume (PDF)"
 #   description: "My latest resume in PDF format."
-#   file: "files/resume.pdf"
+#   file: "/download/resume.pdf"
 
 # - name: "Certificate Example"
 #   description: "Professional certification."
-#   file: "files/certificate.pdf"
+#   file: "/download/certificate.pdf"

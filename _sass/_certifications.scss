@@ -1,0 +1,43 @@
+/* Professional certifications */
+.certifications {
+  margin: 1.5em 0;
+
+  &__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    padding: 1.2em 1.5em;
+    margin-bottom: 1em;
+    border: 1px solid $border-color;
+    border-left: 3px solid $info-color;
+    border-radius: $border-radius;
+  }
+
+  &__info {
+    flex: 1 1 260px;
+    min-width: 0;
+
+    h3 {
+      margin: 0 0 0.3em;
+      font-size: $type-size-5;
+    }
+  }
+
+  &__issuer,
+  &__dates {
+    margin: 0.3em 0 0;
+    font-size: $type-size-6;
+    color: $gray;
+  }
+
+  &__link {
+    font-size: $type-size-6;
+    font-weight: bold;
+  }
+
+  &__format {
+    font-weight: normal;
+  }
+}

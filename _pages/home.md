@@ -20,6 +20,8 @@ redirect_from:
 
 {% include timeline.html type="education" %}
 
+{% include certifications.html %}
+
 {% include project-cards.html %}
 
 {% include skills-cloud.html %}
