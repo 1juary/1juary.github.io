@@ -10,7 +10,7 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body>
+  <body{% if page.resume %} class="resume"{% endif %}>
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}

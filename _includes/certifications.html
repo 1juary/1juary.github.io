@@ -1,7 +1,7 @@
 {% assign certifications = site.data.certifications %}
 {% if certifications and certifications.size > 0 %}
 <span class="anchor" id="certifications"></span>
-<h1>🏅 {{ t.certifications }}</h1>
+<h1><span class="section-icon">🏅 </span>{{ t.certifications }}</h1>
 
 <div class="certifications">
   {% for certificate in certifications %}

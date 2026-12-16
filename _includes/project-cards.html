@@ -7,7 +7,7 @@
 {% if language == "zh" %}{% assign projects = site.data.zh.projects %}{% endif %}
 
 {% if projects %}
-<h1>📱 {{ t.projects }}</h1>
+<h1><span class="section-icon">📱 </span>{{ t.projects }}</h1>
 
 <div class="project-cards">
   {% for project in projects %}

@@ -7,7 +7,7 @@
 {% if language == "zh" %}{% assign skills = site.data.zh.skills %}{% endif %}
 
 {% if skills %}
-<h1>🛠️ {{ t.skills }}</h1>
+<h1><span class="section-icon">🛠️ </span>{{ t.skills }}</h1>
 
 <div class="skills-cloud">
   {% for group in skills %}
