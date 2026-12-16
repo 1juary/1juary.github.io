@@ -1,0 +1,32 @@
+{% include locale.html %}
+<!doctype html>
+<html lang="{{ t.html_lang }}" class="no-js">
+<head>
+  {% include head.html %}
+  {% include head/custom.html %}
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="stylesheet" href="{{ '/assets/css/hr-preview.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body class="resume hr">
+  <header class="masthead">
+    <div class="masthead__inner-wrap">
+      <nav class="hr-nav">
+        <a href="#main" target="_self">{{ t.homepage }}</a>
+        <a href="#experience" target="_self">{{ t.experience }}</a>
+        <a href="#projects" target="_self">{{ t.projects }}</a>
+        <a href="#contact" target="_self">{{ t.contact }}</a>
+      </nav>
+      <a class="hr-pdf" href="{{ site.data.downloads.first.file | relative_url | uri_escape }}" download target="_self">{% if language == 'zh' %}下载简历{% else %}CV (中文){% endif %} ↓</a>
+      <nav class="language-switch" aria-label="{{ t.language_label }}">
+        <a class="language-switch__link" href="{{ '/preview/zh/' | relative_url }}" target="_self"{% if language == 'zh' %} aria-current="page"{% endif %}>中文</a>
+        <a class="language-switch__link" href="{{ '/preview/' | relative_url }}" target="_self"{% if language == 'en' %} aria-current="page"{% endif %}>English</a>
+      </nav>
+    </div>
+  </header>
+  <div id="main" role="main">
+    {% include sidebar.html %}
+    <article class="page"><div class="page__inner-wrap"><section class="page__content">{{ content }}</section></div></article>
+  </div>
+  {% include scripts.html %}
+</body>
+</html>

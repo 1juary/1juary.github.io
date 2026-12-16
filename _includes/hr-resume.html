@@ -1,0 +1,82 @@
+{% include locale.html %}
+{% assign copy = site.data.hr_preview[language] %}
+{% assign cv = site.data %}
+{% if language == 'zh' %}{% assign cv = site.data.zh %}{% endif %}
+<div class="magazine-intro">
+  <p class="magazine-intro__lead">{{ t.intro_lead }}</p>
+  <div class="magazine-intro__body">{{ t.intro_body }}</div>
+</div>
+<h1 id="experience">{{ t.experience }}</h1>
+{% for job in cv.experience %}
+<section class="employment">
+  <header><h2>{{ job.company }}</h2><time>{{ job.period }}</time><p>{{ job.role }}</p></header>
+  <div class="job-body">
+    <div class="outcomes">
+    {% assign rows = copy.results[forloop.index0] %}
+    {% for row in rows %}{% assign m = row | split:'|' %}<div><b>{{ m.first }}</b>{{ m.last }}</div>{% endfor %}
+    </div>
+    <ul>
+    {% for line in job.highlights %}
+      {% assign parts = line | strip_html | replace: '。','。§' | replace: '. ','.§' | split: '§' %}
+      {% for part in parts %}{% if part != blank %}<li>{{ part | escape }}</li>{% endif %}{% endfor %}
+    {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endfor %}
+<h1 id="projects">{{ t.projects }}</h1>
+<div class="cases">
+{% for project in cv.projects %}
+  <section class="case">
+    <div class="case-media"><img src="{{ project.image | relative_url }}" alt="{{ project.name }}" loading="lazy"></div>
+    <div>
+      <small>{{ project.client }}</small>
+      <h2>{{ project.name }}</h2>
+      <p>{{ project.summary }}</p>
+      <div class="figures">
+      {% assign rows = copy.figures[forloop.index0] %}
+      {% for row in rows %}{% assign m = row | split:'|' %}<div><b>{{ m.first | escape }}</b>{{ m.last }}</div>{% endfor %}
+      </div>
+      <ul>{% for point in project.highlights %}{% unless forloop.parentloop.first and forloop.first %}<li>{{ point | escape }}</li>{% endunless %}{% endfor %}</ul>
+      <div class="case-tags">{{ project.tags | join:'　/　' }}</div>
+    </div>
+  </section>
+{% endfor %}
+</div>
+<h1 id="skills">{{ copy.expertise }}</h1>
+<dl class="abilities">
+{% for group in cv.skills %}
+  <div><dt>{{ group.category }}</dt><dd>{% for item in group.items %}<span>{{ item }}</span>{% endfor %}</dd></div>
+  {% if forloop.first %}<div><dt>{{ copy.delivery }}</dt><dd>{% for item in copy.operations %}<span>{{ item }}</span>{% endfor %}</dd></div>{% endif %}
+{% endfor %}
+</dl>
+<h1 id="credentials">{{ copy.credentials }}</h1>
+<div class="credentials">
+{% for school in cv.education %}
+  <section><small>{{ t.education }}</small><h2>{{ school.school }}</h2><p>{{ school.degree }}</p><time>{{ school.period }}</time><p>{{ school.notes | join:' ' }}</p></section>
+{% endfor %}
+{% for cert in site.data.certifications %}
+  <section><small>{{ t.certifications }}</small>
+    <h2>{% if language == 'zh' %}{{ cert.name_zh }}{% else %}{{ cert.name }}{% endif %}</h2>
+    <p>{% if language == 'zh' %}{{ cert.issuer_zh }}{% else %}{{ cert.issuer }}{% endif %}</p>
+    <time>{{ t.issued }} {{ cert.issued | date:t.date_format }} · {{ t.expires }} {{ cert.expires | date:t.date_format }}</time>
+    <p><a href="{{ cert.file | relative_url | uri_escape }}" target="_blank" rel="noopener">{{ t.view_certificate }} (PDF) ↗</a></p>
+  </section>
+{% endfor %}
+</div>
+<h1 id="contact">{{ copy.connect }}</h1>
+<footer class="closing">
+  <div><h2>{{ t.author_name | default:site.author.name }}</h2><p>{{ t.contact_intro }}</p>
+    <div>{{ t.author_location | default:site.author.location }}</div>
+    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a><br>
+    <a href="https://github.com/{{ site.author.github }}">github.com/{{ site.author.github }}</a>
+  </div>
+  <div id="downloads">{% for file in site.data.downloads %}
+    <a class="download-row" href="{{ file.file | relative_url | uri_escape }}" download target="_self">
+      <b>{% if language == 'zh' %}{{ file.name_zh }}{% else %}{{ file.name }}{% endif %} ↓</b>
+      <span>{% if language == 'zh' %}{{ file.description_zh }}{% else %}{{ file.description }}{% endif %}</span>
+    </a>
+  {% endfor %}</div>
+  <a class="scan" href="{{ '/images/wechat-qr.png' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/images/wechat-qr.png' | relative_url }}" alt="{{ t.wechat }}" width="144" height="144" loading="lazy">{{ t.wechat }}</a>
+  <div class="reply">{{ t.contact_note }}</div>
+</footer>
