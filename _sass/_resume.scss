@@ -234,3 +234,29 @@
 }
 @media (prefers-reduced-motion: reduce) { .resume .lens-stage .grip-cue { animation: none; } }
 @media print { .lens-stage { display: none; } }
+
+@media screen and (min-width: 941px) and (orientation: landscape) {
+  .resume .sidebar {
+    padding-block: var(--cover-pad, 0px);
+    overflow-anchor: none;
+  }
+  .resume .page__content #about-me { scroll-margin-top: 100vh; }
+  .resume .lens-stage {
+    width: 100%;
+    max-width: 68vh;
+    justify-self: center;
+  }
+  @media (max-height: 800px) {
+    .resume .profile_box { padding: 16px 0; }
+    .resume .magazine-intro { margin-top: 30px; }
+    .resume .magazine-intro .magazine-intro__lead { font-size: 22px; }
+    .resume .page__content > h1:first-of-type { margin-top: 32px; }
+  }
+  @media (max-height: 680px) {
+    .resume .lens-stage { max-width: 58vh; }
+    .resume .sidebar .author__name { font-size: 60px; }
+    .resume .magazine-intro .magazine-intro__lead { font-size: 20px; }
+    .resume .magazine-intro { margin-top: 20px; }
+    .resume .page__content > h1:first-of-type { margin-top: 24px; }
+  }
+}

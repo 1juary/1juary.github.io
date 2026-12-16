@@ -145,7 +145,6 @@
       for(let r=123;r>94;r-=3)disc(r,'#11151b','#343941');
       disc(94,'#03060a','#656b72');
       iris(74*1.4/f);
-      ctx.fillStyle='#70d7ff';ctx.fillRect(-2,-158,4,12);
       ctx.drawImage(glass,-96,-96,192,192);
     });
     ctx.restore();
