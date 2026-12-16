@@ -1,3 +1,25 @@
 <script src="{{ '/assets/js/main.min.js' | relative_url }}"></script>
 
 {% include analytics.html %}
+
+{% if page.resume %}
+<script>
+(function () {
+  var hero = document.querySelector('.profile_box');
+  if (!hero) return;
+  var lens = hero.querySelector('.optic');
+  var active = window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  if (!lens) return;
+  hero.addEventListener('pointermove', function (event) {
+    if (!active.matches) return;
+    var box = hero.getBoundingClientRect();
+    lens.style.setProperty('--dx', ((event.clientX-box.left)/box.width-.5)*26+'px');
+    lens.style.setProperty('--dy', ((event.clientY-box.top)/box.height-.5)*20+'px');
+  });
+  hero.addEventListener('pointerleave', function () {
+    lens.style.removeProperty('--dx');
+    lens.style.removeProperty('--dy');
+  });
+})();
+</script>
+{% endif %}

@@ -4,6 +4,15 @@
 
 <div itemscope itemtype="http://schema.org/Person" class="profile_box">
 
+  {% if page.resume %}
+  <div class="optic" aria-hidden="true">
+    <div class="optic__barrel">
+      <div class="optic__rim">
+        <div class="optic__glass"><div class="optic__iris"></div></div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
   <div class="author__avatar">
     <img src="{{ author.avatar | relative_url }}" class="author__avatar" alt="{{ t.author_name | default: author.name }}">
   </div>
