@@ -33,11 +33,14 @@
   </div>
   {% endif %}
 
-  {% if site.author.wechat %}
+  {% assign qr = site.static_files | where: "path", "/images/wechat-qr.png" | first %}
+  {% if qr %}
   <div class="contact__card">
-    <div class="contact__card-icon">💬</div>
     <h3 class="contact__card-title">{{ t.wechat }}</h3>
-    <p class="contact__card-text">{{ site.author.wechat }}</p>
+    <a href="{{ qr.path | relative_url }}" target="_blank" rel="noopener">
+      <img src="{{ qr.path | relative_url }}" width="150" height="150" loading="lazy"
+           alt="{% if language == 'zh' %}微信二维码，点击放大{% else %}WeChat QR code, click to enlarge{% endif %}">
+    </a>
   </div>
   {% endif %}
 </div>
