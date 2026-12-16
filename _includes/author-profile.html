@@ -5,12 +5,13 @@
 <div itemscope itemtype="http://schema.org/Person" class="profile_box">
 
   {% if page.resume %}
-  <div class="optic" aria-hidden="true">
-    <div class="optic__barrel">
-      <div class="optic__rim">
-        <div class="optic__glass"><div class="optic__iris"></div></div>
-      </div>
-    </div>
+  <div class="lens-stage">
+    <canvas width="1200" height="880" aria-hidden="true"></canvas>
+    <label class="lens-control">
+      <span>{% if language == "zh" %}调节光圈{% else %}Aperture{% endif %}</span>
+      <input type="range" min="0" max="6" value="2" step="0.05" aria-label="{% if language == 'zh' %}调节光圈{% else %}Aperture{% endif %}">
+      <output>ƒ/2.8</output>
+    </label>
   </div>
   {% endif %}
   <div class="author__avatar">
@@ -65,3 +66,4 @@
     </div>
   </div>
 </div>
+
