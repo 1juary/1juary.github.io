@@ -75,6 +75,43 @@
     disc(92,gradient(ctx.createRadialGradient(-10,-8,30,0,0,94),['#0000','#02091612','#020610c9']));
     ctx.restore();
   }
+  // Bake the convex front element once. Light stays fixed as the ring turns.
+  function frontGlass(){
+    const layer=document.createElement('canvas');
+    layer.width=layer.height=576;
+    const g=layer.getContext('2d');
+    g.setTransform(3,0,0,3,288,288);
+    g.beginPath();g.arc(0,0,92,0,tau);g.clip();
+    const edge=g.createRadialGradient(-8,-12,13,0,0,92);
+    for(const [at,color] of [[0,'#10204a08'],[.56,'#08183220'],[.81,'#020a18a0'],
+      [.925,'#1a37587a'],[.97,'#648ca577'],[1,'#030714eb']]) edge.addColorStop(at,color);
+    g.fillStyle=edge;g.fillRect(-92,-92,184,184);
+    g.globalCompositeOperation='screen';
+    function glow(x,y,w,h,angle,color){
+      g.save();g.translate(x,y);g.rotate(angle);g.scale(w,h);
+      g.fillStyle=gradient(g.createRadialGradient(0,0,0,0,0,1),[color,color.slice(0,7)+'20','#0000']);
+      g.fillRect(-1,-1,2,2);g.restore();
+    }
+    // Curved softbox reflection and a fine rim on the opposite edge.
+    const light=g.createLinearGradient(-65,-76,5,-44);
+    light.addColorStop(0,'#87cfff00');light.addColorStop(.42,'#bcf6ffe0');
+    light.addColorStop(.65,'#a9dcff70');light.addColorStop(1,'#5c9bff00');
+    g.fillStyle=light;
+    g.fill(new Path2D('M-73 -40 Q-52 -79 3 -85 Q-15 -72 -18 -55 Q-47 -56 -73 -40Z'));
+    glow(-39,-62,48,14,-.41,'#b6f5ffa0');
+    glow(-29,-42,14,5,.75,'#9080ffb0');
+    glow(-16,-25,5,4,0,'#ffffffe0');
+    glow(-8,-21,3,3,0,'#ffe4a4bf');
+    glow(3,1,55,16,.18,'#8849e859');
+    glow(5,16,36,7,.18,'#ff872a78');
+    glow(22,57,26,6,-.15,'#63a7ff66');
+    for(const [r,a,b,w,c] of [[87,3.27,4.98,1.6,'#deffff97'],[81,3.65,4.42,.85,'#dcffff7a'],
+      [86,.55,1.85,1.2,'#c9f9ff63'],[74,.8,1.5,2.3,'#928eff40']]){
+      g.beginPath();g.arc(0,0,r,a,b);g.lineWidth=w;g.strokeStyle=c;g.stroke();
+    }
+    return layer;
+  }
+  const glass=frontGlass();
   function draw(value) {
     const n=Math.min(5,Math.floor(value)), f=stops[n]*(stops[n+1]/stops[n])**(value-n);
     const t=value/6, turn=t*1.55, z=120+128*(1-t);
@@ -109,12 +146,7 @@
       disc(94,'#03060a','#656b72');
       iris(74*1.4/f);
       ctx.fillStyle='#70d7ff';ctx.fillRect(-2,-158,4,12);
-      ctx.save();ctx.beginPath();ctx.arc(0,0,92,0,tau);ctx.clip();
-      ctx.rotate(-.35);
-      const glaze=gradient(ctx.createLinearGradient(0,-91,0,84),['#7399cc36','#394d7920','#080a1100','#080a1100','#76549919']);
-      disc(92,glaze);
-      ctx.lineWidth=2;ctx.strokeStyle='#a7cbff50';ctx.beginPath();ctx.arc(0,0,84,3.62,4.75);ctx.stroke();
-      ctx.restore();
+      ctx.drawImage(glass,-96,-96,192,192);
     });
     ctx.restore();
     labels.textContent='ƒ/'+Number(f.toFixed(1));
