@@ -1,4 +1,5 @@
 ---
+layout: hr-preview
 permalink: /zh/
 lang: zh
 resume: true
@@ -7,4 +8,4 @@ description: "工程项目经理（EPM），专注于新产品导入、精益管
 author_profile: true
 ---
 
-{% include resume.html %}
+{% include hr-resume.html %}

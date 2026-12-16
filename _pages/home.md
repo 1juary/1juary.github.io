@@ -1,4 +1,5 @@
 ---
+layout: hr-preview
 permalink: /
 lang: en
 resume: true
@@ -10,4 +11,4 @@ redirect_from:
   - /about.html
 ---
 
-{% include resume.html %}
+{% include hr-resume.html %}

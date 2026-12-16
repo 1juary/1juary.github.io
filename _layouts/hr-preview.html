@@ -4,7 +4,7 @@
 <head>
   {% include head.html %}
   {% include head/custom.html %}
-  <meta name="robots" content="noindex,nofollow">
+  {% if page.sitemap == false %}<meta name="robots" content="noindex,nofollow">{% endif %}
   <link rel="stylesheet" href="{{ '/assets/css/hr-preview.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body class="resume hr">
@@ -18,8 +18,8 @@
       </nav>
       <a class="hr-pdf" href="{{ site.data.downloads.first.file | relative_url | uri_escape }}" download target="_self">{% if language == 'zh' %}下载简历{% else %}CV (中文){% endif %} ↓</a>
       <nav class="language-switch" aria-label="{{ t.language_label }}">
-        <a class="language-switch__link" href="{{ '/preview/zh/' | relative_url }}" target="_self"{% if language == 'zh' %} aria-current="page"{% endif %}>中文</a>
-        <a class="language-switch__link" href="{{ '/preview/' | relative_url }}" target="_self"{% if language == 'en' %} aria-current="page"{% endif %}>English</a>
+        <a class="language-switch__link" href="{{ '/zh/' | relative_url }}" target="_self"{% if language == 'zh' %} aria-current="page"{% endif %}>中文</a>
+        <a class="language-switch__link" href="{{ '/' | relative_url }}" target="_self"{% if language == 'en' %} aria-current="page"{% endif %}>English</a>
       </nav>
     </div>
   </header>
