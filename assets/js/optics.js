@@ -7,7 +7,7 @@
   const tau = 2*Math.PI, {sin,cos,PI} = Math;
   const stops = [1.4,1.7,2.8,4,6,8,11];
   const labels = root.querySelector('output');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
   function gradient(g,colors) {
     colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c));
     return g;
@@ -80,7 +80,7 @@
     const t=value/6, turn=t*1.55, z=120+128*(1-t);
     const dark=['#242933','#616977','#303542','#161a22','#090c11','#202632','#07090e'];
     const metal=['#4a5363','#bbc7d2','#454c55','#111723','#333a44','#0e1218'];
-    ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,600,440);
+    ctx.setTransform(canvas.width/600,0,0,canvas.height/440,0,0);ctx.clearRect(0,0,600,440);
     ctx.save();ctx.translate(326,217);ctx.rotate(-.24);
     shell(-96,38,130,metal);
     shell(-76,32,147,dark,140);
@@ -120,33 +120,50 @@
     labels.textContent='ƒ/'+Number(f.toFixed(1));
     control.setAttribute('aria-valuetext',labels.textContent);
   }
-  let current=Number(control.value), frame, drag;
-  function update(){
-    cancelAnimationFrame(frame);
-    const start=performance.now(), from=current, target=Number(control.value);
-    function animate(now) {
-      const time=reduce.matches?1:Math.min(1,Math.max(0,(now-start)/420));
-      current=from+(target-from)*(1-(1-time)**3);
-      draw(current);
-      if(time<1) frame=requestAnimationFrame(animate);
-    }
-    frame=requestAnimationFrame(animate);
+  // Coalesce pointer samples, never restart a tween or run after release.
+  let drag=null, frame=0;
+  function paint(){
+    frame=0;
+    draw(Number(control.value));
   }
-  control.addEventListener('input',update);
+  function schedule(){
+    root.classList.add('engaged');
+    if(!frame) frame=requestAnimationFrame(paint);
+  }
+  function resize(){
+    const width=Math.min(1200,Math.max(480,Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2))));
+    canvas.width=width; canvas.height=Math.round(width*440/600);
+    paint();
+  }
+  function move(e){
+    if(!drag || drag.id!==e.pointerId) return;
+    const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    const x=drag.x-drag.cx, y=drag.y-drag.cy;
+    // Signed tangential motion on the ring, horizontal motion near its centre.
+    const radius=Math.hypot(x,y);
+    const travel=drag.linear ? dx : (x*dy-y*dx)/Math.max(radius,drag.width*.12);
+    control.value=Number(control.value)+travel*11/drag.width;
+    drag.x=e.clientX; drag.y=e.clientY;
+    schedule();
+  }
+  function finish(e){
+    if(!drag || drag.id!==e.pointerId)return;
+    if(e.type==='pointerup') move(e);
+    drag=null;
+    if(frame){ cancelAnimationFrame(frame); paint(); }
+  }
   canvas.addEventListener('pointerdown',e=>{
-    if(e.button!==0)return;
-    drag={id:e.pointerId,x:e.clientX,v:Number(control.value)};
+    if(drag || e.button!==0)return;
+    const box=canvas.getBoundingClientRect();
+    const cx=box.left+box.width*.44, cy=box.top+box.height*.54;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx,cy,width:box.width,
+      linear:Math.hypot(e.clientX-cx,e.clientY-cy)<box.width*.17};
     canvas.setPointerCapture(e.pointerId);
+    root.classList.add('engaged');
   });
-  canvas.addEventListener('pointermove',e=>{
-    if(!drag||drag.id!==e.pointerId)return;
-    control.value=drag.v+10*(e.clientX-drag.x)/canvas.clientWidth; update();
-  });
-  canvas.addEventListener('lostpointercapture',()=>{drag=null;});
-  // One short travel on entry. Manual input always has priority.
-  if(!reduce.matches && current===2) {
-    current=0;
-    update();
-  }
-  draw(current);
+  canvas.addEventListener('pointermove',move);
+  ['pointerup','pointercancel','lostpointercapture'].forEach(name=>canvas.addEventListener(name,finish));
+  control.addEventListener('input',schedule);
+  resize();
+  window.addEventListener('resize',resize);
 })();

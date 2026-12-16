@@ -48,19 +48,20 @@
       column-gap: 22px; align-items: center;
       padding: 32px 0 40px;
     }
-    .lens-stage { grid-area: 1 / 3 / 4 / 4; min-width: 0; }
-    .lens-stage canvas {
-      display: block; width: 100%; height: auto; cursor: grab;
-      touch-action: pan-y; filter: drop-shadow(0 15px 13px rgba(0,0,0,.42));
-      &:active { cursor: grabbing; }
-    }
-    .lens-control {
-      display: flex; align-items: center; justify-content: center; gap: 14px;
-      margin: 0 auto; width: 82%; color: #c8dcfb;
-      font: 14px/1.5 Consolas, "Microsoft YaHei", monospace;
-      white-space: nowrap;
-      input { margin: 0; padding: 0; height: 36px; min-width: 0; flex: 1; cursor: pointer; accent-color: #91c7ff; }
-      output { min-width: 5ch; color: white; }
+    .lens-stage {
+      grid-area: 1 / 3 / 4 / 4; min-width: 0; position: relative;
+      &:focus-within { outline: 2px solid #97caff; outline-offset: 2px; }
+      canvas { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; user-select: none; }
+      canvas:active { cursor: grabbing; }
+      output { position: absolute; bottom: 5%; right: 6%; font: 16px Consolas, monospace; color: #b9d8fb; pointer-events: none; }
+      .lens-control { position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; clip-path: inset(50%); pointer-events: none; }
+      .grip-cue {
+        position: absolute; right: 4%; top: 13%; width: 19%;
+        color: #e4f2ff; pointer-events: none; opacity: .7;
+        transform-origin: -80% 125%; transition: opacity .18s;
+        animation: grip-turn 2.8s ease-in-out 2;
+      }
+      &.engaged .grip-cue { opacity: 0; animation: none; }
     }
     .author__avatar, .author__content, .author__urls-wrapper {
       display: block; width: auto; min-width: 0; padding: 0; margin: 0;
@@ -202,7 +203,7 @@
       .profile_box .author__content { grid-area: 1 / 1 / 2 / 3; }
       .profile_box > .author__avatar, .author__urls-wrapper { grid-row: 2; margin: 0; }
       .sidebar .author__name { font-size: 13vw; margin-bottom: 10px; }
-      .lens-control { width: 100%; }
+
       .author__bio { font: 14px/1.6 "Segoe UI", "Microsoft YaHei", sans-serif; }
       .author__urls { gap: 6px 12px; }
       .author__urls li:first-child { margin-bottom: 4px; }
@@ -227,4 +228,9 @@
 }
 
 
+@keyframes grip-turn {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(11deg); }
+}
+@media (prefers-reduced-motion: reduce) { .resume .lens-stage .grip-cue { animation: none; } }
 @media print { .lens-stage { display: none; } }

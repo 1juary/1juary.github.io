@@ -7,11 +7,15 @@
   {% if page.resume %}
   <div class="lens-stage">
     <canvas width="1200" height="880" aria-hidden="true"></canvas>
-    <label class="lens-control">
-      <span>{% if language == "zh" %}调节光圈{% else %}Aperture{% endif %}</span>
-      <input type="range" min="0" max="6" value="2" step="0.05" aria-label="{% if language == 'zh' %}调节光圈{% else %}Aperture{% endif %}">
-      <output>ƒ/2.8</output>
-    </label>
+    <svg class="grip-cue" viewBox="0 0 120 132" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 17Q78 1 101 63m-16-7 16 7 5-17M23 6l-8 11 13 7"/>
+      <g transform="rotate(-33 55 82)">
+        <path fill="rgba(158,202,249,.28)" d="M39 120C32 108 19 99 13 83Q10 71 22 75L32 85V51C32 40 45 40 45 50V69 41C45 30 58 30 58 41V68 45C58 35 71 35 71 46V72 56C71 46 84 47 84 58V87Q84 101 76 111V123Z"/>
+        <path d="M32 85q8 3 11 12"/>
+      </g>
+    </svg>
+    <input class="lens-control" type="range" min="0" max="6" value="2" step="any" aria-label="{% if language == 'zh' %}调节光圈{% else %}Aperture{% endif %}">
+    <output aria-hidden="true">ƒ/2.8</output>
   </div>
   {% endif %}
   <div class="author__avatar">
