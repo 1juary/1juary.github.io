@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-100 -100 200 200">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="-32" x2="22" y2="39" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#252832"/>
+      <stop offset=".14" stop-color="#484c57"/>
+      <stop offset=".54" stop-color="#767781"/>
+      <stop offset=".86" stop-color="#4d505c"/>
+      <stop offset="1" stop-color="#252939"/>
+    </linearGradient>
+    <radialGradient id="shade" cx=".47" cy=".58" r=".55">
+      <stop offset=".28" stop-color="#b6adac" stop-opacity=".18"/>
+      <stop offset=".62" stop-color="#171627" stop-opacity=".12"/>
+      <stop offset=".87" stop-color="#080915" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#02050c" stop-opacity=".99"/>
+    </radialGradient>
+    <linearGradient id="coating" x2=".15" y2="1">
+      <stop stop-color="#030311"/>
+      <stop offset=".36" stop-color="#191132"/>
+      <stop offset=".59" stop-color="#39265a"/>
+      <stop offset=".72" stop-color="#8c4837"/>
+      <stop offset=".83" stop-color="#482337"/>
+      <stop offset="1" stop-color="#0a0712"/>
+    </linearGradient>
+    <g id="leaf">
+      <path d="M0 -32 Q56 -50 100 -8 A100.32 100.32 0 0 1 76.368 65.054 Q74.953 4.243 22.627 -22.627 Z" fill="url(#steel)" stroke="#13151d" stroke-width="1.4"/>
+    </g>
+    <path id="edge" d="M0 -32 Q56 -50 100 -8" fill="none"/>
+  </defs>
+  <circle r="100" fill="#0a0b12"/>
+  <circle r="31.9" fill="url(#coating)"/>
+  <g transform="rotate(-10)">
+    <use xlink:href="#leaf"/>
+    <use xlink:href="#leaf" transform="rotate(45)"/>
+    <use xlink:href="#leaf" transform="rotate(90)"/>
+    <use xlink:href="#leaf" transform="rotate(135)"/>
+    <use xlink:href="#leaf" transform="rotate(180)"/>
+    <use xlink:href="#leaf" transform="rotate(225)"/>
+    <use xlink:href="#leaf" transform="rotate(270)"/>
+    <use xlink:href="#leaf" transform="rotate(315)"/>
+    <g stroke="#dddbe6" stroke-opacity=".32" stroke-width=".8">
+      <use xlink:href="#edge" transform="translate(0 1.5)"/>
+      <use xlink:href="#edge" transform="rotate(45) translate(0 1.5)"/>
+      <use xlink:href="#edge" transform="rotate(90) translate(0 1.5)"/>
+      <use xlink:href="#edge" transform="rotate(135) translate(0 1.5)"/>
+      <use xlink:href="#edge" transform="rotate(180) translate(0 1.5)"/>
+      <use xlink:href="#edge" transform="rotate(225) translate(0 1.5)"/>
+      <use xlink:href="#edge" transform="rotate(270) translate(0 1.5)"/>
+      <use xlink:href="#edge" transform="rotate(315) translate(0 1.5)"/>
+    </g>
+  </g>
+  <circle r="100" fill="url(#shade)"/>
+</svg>
