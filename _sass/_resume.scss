@@ -38,7 +38,7 @@
     .sidebar, .page { position: static; width: 100%; float: none; padding: 0; margin: 0; }
     .sidebar {
       background: radial-gradient(ellipse 34% 65% at 70% 46%, #3b526f, #1c304a 55%, #0c192d);
-      position: relative;
+      position: relative; top: auto;
       &::before { content: ""; display: block; position: absolute; inset: 0; box-shadow: 0 0 0 100vmax #0c192d; clip-path: inset(0 -100vmax); pointer-events: none; }
     }
     .profile_box {
@@ -85,7 +85,7 @@
       border: 0; box-shadow: none; background: transparent;
       li, a { margin: 0; padding: 0; font-size: 14px; line-height: 1.6; }
       li:first-child { flex-basis: 100%; color: #ced9e9; }
-      li div { margin-bottom: 0 !important; }
+      li div { margin-bottom: 0 !important; text-wrap: balance; }
       li, a { color: white; }
       i { color: #91c7ff; }
     }

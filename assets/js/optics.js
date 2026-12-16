@@ -121,13 +121,17 @@
     control.setAttribute('aria-valuetext',labels.textContent);
   }
   let current=Number(control.value), frame, drag;
-  function animate(){
-    const delta=Number(control.value)-current;
-    current=reduce.matches||Math.abs(delta)<.008?Number(control.value):current+delta*.14;
-    draw(current);
-    frame=current===Number(control.value)?0:requestAnimationFrame(animate);
+  function update(){
+    cancelAnimationFrame(frame);
+    const start=performance.now(), from=current, target=Number(control.value);
+    function animate(now) {
+      const time=reduce.matches?1:Math.min(1,Math.max(0,(now-start)/420));
+      current=from+(target-from)*(1-(1-time)**3);
+      draw(current);
+      if(time<1) frame=requestAnimationFrame(animate);
+    }
+    frame=requestAnimationFrame(animate);
   }
-  function update(){ if(!frame) animate(); }
   control.addEventListener('input',update);
   canvas.addEventListener('pointerdown',e=>{
     if(e.button!==0)return;
@@ -139,10 +143,10 @@
     control.value=drag.v+10*(e.clientX-drag.x)/canvas.clientWidth; update();
   });
   canvas.addEventListener('lostpointercapture',()=>{drag=null;});
-  draw(current);
   // One short travel on entry. Manual input always has priority.
   if(!reduce.matches && current===2) {
     current=0;
-    requestAnimationFrame(update);
+    update();
   }
+  draw(current);
 })();
