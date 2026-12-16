@@ -1,3 +1,5 @@
 _site/
 push.sh
 .DS_Store
+/微信二维码.jpg
+/.sass-cache/
