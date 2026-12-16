@@ -35,7 +35,7 @@
 
   {% assign qr = site.static_files | where: "path", "/images/wechat-qr.png" | first %}
   {% if qr %}
-  <div class="contact__card">
+  <div class="contact__card contact__qr">
     <h3 class="contact__card-title">{{ t.wechat }}</h3>
     <a href="{{ qr.path | relative_url }}" target="_blank" rel="noopener">
       <img src="{{ qr.path | relative_url }}" width="150" height="150" loading="lazy"
